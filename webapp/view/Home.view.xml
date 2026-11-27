@@ -1,0 +1,157 @@
+<mvc:View controllerName="com.pavan.table.formatter.tableandformatter.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:uxap="sap.uxap"
+    xmlns="sap.m"
+    height="100%">
+
+    <!-- enableScrolling="false": ObjectPageLayout does the scrolling -->
+    <Page id="page" title="{i18n>title}" enableScrolling="false">
+        <content>
+            <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true">
+
+                <!-- ===== Object header ===== -->
+                <uxap:headerTitle>
+                    <uxap:ObjectPageHeader id="headerForTest"
+                        objectTitle="PAVAN U.R."
+                        showTitleSelector="true"
+                        showMarkers="true"
+                        markFavorite="true"
+                        markFlagged="true"
+                        markChanges="true"
+                        markChangesPress=".handleMarkChangesPress"
+                        objectSubtitle="SAP ABAP Senior Developer"
+                      
+                        objectImageURI="images/pavanabap.png"
+                        objectImageShape="Circle"
+                        isObjectTitleAlwaysVisible="false"
+                        isObjectSubtitleAlwaysVisible="false"
+                        showPlaceholder="true">
+                        <uxap:actions>
+                            <uxap:ObjectPageHeaderActionButton text="Public Profile" icon="sap-icon://edit" press=".handlePress" tooltip="edit"/>
+                            <uxap:ObjectPageHeaderActionButton text="Take Action" icon="sap-icon://action" press=".handlePress" tooltip="action"/>
+                        </uxap:actions>
+                    </uxap:ObjectPageHeader>
+                </uxap:headerTitle>
+
+                <!-- ===== Header details (filled on row click) ===== -->
+                <uxap:headerContent>
+                    <ObjectAttribute id="hdrDept" title="Department" text="SAP ABAP RAP UI5"/>
+                    <ObjectAttribute id="hdrLocation" title="Location" text="Bengaluru"/>
+                    <ObjectAttribute id="hdrEmail" title="Email" text="pavanur.sap.com"/>
+                </uxap:headerContent>
+
+                <!-- ===== Page body ===== -->
+                <uxap:sections>
+                    <uxap:ObjectPageSection id="employeeSection" title="Employees" showTitle="false">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection id="employeeSubSection">
+                                <uxap:blocks>
+                                    <!-- One wrapper keeps everything stacked vertically -->
+                                    <VBox width="100%">
+
+                                        <VBox class="heroBanner">
+                                            <Title text="Employee Directory" level="H1" class="heroTitle"/>
+                                            <Text text="Track users, departments, locations and performance in one place" class="heroSubtitle"/>
+                                        </VBox>
+
+                                        <!-- KPI cards -->
+                                        <HBox class="kpiRow" wrap="Wrap" justifyContent="Center">
+                                            <VBox class="kpiCard kpiBlue">
+                                                <Text text="Total Users" class="kpiLabel"/>
+                                                <Title text="{/kpi/total}" class="kpiValue"/>
+                                            </VBox>
+                                            <VBox class="kpiCard kpiGreen">
+                                                <Text text="Active" class="kpiLabel"/>
+                                                <Title text="{/kpi/active}" class="kpiValue"/>
+                                            </VBox>
+                                            <VBox class="kpiCard kpiOrange">
+                                                <Text text="On Leave" class="kpiLabel"/>
+                                                <Title text="{/kpi/leave}" class="kpiValue"/>
+                                            </VBox>
+                                            <VBox class="kpiCard kpiRed">
+                                                <Text text="Inactive" class="kpiLabel"/>
+                                                <Title text="{/kpi/inactive}" class="kpiValue"/>
+                                            </VBox>
+                                        </HBox>
+
+                                        <Table id="employeeTable"
+                                            class="sapUiResponsiveMargin fancyTable"
+                                            width="auto"
+                                            items="{/employees}"
+                                            growing="true"
+                                            growingThreshold="8"
+                                            sticky="ColumnHeaders,HeaderToolbar"
+                                            mode="SingleSelectMaster"
+                                            noDataText="No employees found"
+                                            itemPress=".onUserPress">
+
+                                            <headerToolbar>
+                                                <OverflowToolbar class="tableToolbar">
+                                                    <Title text="Employees" level="H2"/>
+                                                    <ToolbarSpacer/>
+                                                    <SearchField width="16rem" placeholder="Search name, department, location"
+                                                        liveChange=".onSearch"/>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+
+                                            <columns>
+                                                <Column width="6rem"><Text text="User ID"/></Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Name"/></Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Department"/></Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Location"/></Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Status"/></Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true" width="12rem"><Text text="Performance"/></Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End"><Text text="Salary"/></Column>
+                                            </columns>
+
+                                            <items>
+                                                <ColumnListItem type="Active" class="fancyRow">
+                                                    <cells>
+                                                        <ObjectIdentifier title="{userId}"/>
+
+                                                        <HBox alignItems="Center">
+                                                            <Avatar
+                                                                initials="{path:'name', formatter:'.formatter.initials'}"
+                                                                backgroundColor="{path:'department', formatter:'.formatter.deptColor'}"
+                                                                displaySize="S" class="sapUiTinyMarginEnd"/>
+                                                            <VBox>
+                                                                <Text text="{name}" class="nameText"/>
+                                                                <Text text="{email}" class="emailText"/>
+                                                            </VBox>
+                                                        </HBox>
+
+                                                        <ObjectStatus text="{department}" inverted="true"
+                                                            state="{path:'department', formatter:'.formatter.deptState'}"/>
+
+                                                        <ObjectStatus text="{location}" icon="sap-icon://map-3"/>
+
+                                                        <ObjectStatus
+                                                            text="{status}"
+                                                            state="{path:'status', formatter:'.formatter.statusState'}"
+                                                            icon="{path:'status', formatter:'.formatter.statusIcon'}"
+                                                            inverted="true"/>
+
+                                                        <ProgressIndicator
+                                                            percentValue="{performance}"
+                                                            displayValue="{performance}%"
+                                                            state="{path:'performance', formatter:'.formatter.perfState'}"
+                                                            class="sapUiTinyMarginTopBottom"/>
+
+                                                        <ObjectNumber
+                                                            number="{path:'salary', type:'sap.ui.model.type.Float', formatOptions:{groupingEnabled:true}}"
+                                                            unit="INR" emphasized="true"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                </uxap:sections>
+
+            </uxap:ObjectPageLayout>
+        </content>
+    </Page>
+</mvc:View>

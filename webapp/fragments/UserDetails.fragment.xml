@@ -1,0 +1,58 @@
+<!-- <c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+>
+    <Dialog title="{i18n>dialogTitle}" titleAlignment="Center">
+        <content>
+            <VBox >
+                <Text text="User ID"></Text>
+                <Text text="Department"></Text>
+                <Text text="Location"></Text>
+                <Text text="Status"></Text>
+                <Text text="Performance"></Text>
+            </VBox>
+        </content>
+        <endButton>
+            <Button text="Close" press="onCloseButtonPress">
+            </Button>
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition> -->
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+
+    <Dialog title="{name}" titleAlignment="Center" contentWidth="22rem">
+        <content>
+            <VBox class="sapUiSmallMargin"  alignContent="Center">
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="User ID:" width="8rem"/>
+                    <Text text="{userId}"/>
+                </HBox>
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="Department:" width="8rem"/>
+                    <Text text="{department}"/>
+                </HBox>
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="Location:" width="8rem"/>
+                    <Text text="{location}"/>
+                </HBox>
+                <HBox class="sapUiTinyMarginBottom">
+                    <Label text="Status:" width="8rem"/>
+                    <Text text="{status}"/>
+                </HBox>
+                <HBox>
+                    <Label text="Performance:" width="8rem"/>
+                    <Text text="{performance}%"/>
+                </HBox>
+                <HBox>
+                    <Label text="Salary:" width="8rem"/>
+                    <Text text="{salary}%"/>
+                </HBox>
+            </VBox>
+        </content>
+        <endButton>
+            <Button text="Close" press=".onCloseButtonPress"/>
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>
